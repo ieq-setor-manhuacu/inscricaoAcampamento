@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acampamento de Carnaval 2027 | Igreja do Evangelho Quadrangular</title>
+<meta name="description" content="De 6 a 9 de fevereiro de 2027, na APCE, em Alto Jequitibá. Faça sua inscrição.">
+<meta property="og:title" content="Acampamento de Carnaval 2027">
+<meta property="og:description" content="Igreja do Evangelho Quadrangular. De 6 a 9 de fevereiro, na APCE, em Alto Jequitibá.">
+<meta name="theme-color" content="#2C6639">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="pular" href="#inscricao">Ir para a inscrição</a>
+<p id="aviso" class="aviso" hidden></p>
+
+<header class="topo">
+  <div class="topo-texto">
+    <p class="igreja">Igreja do Evangelho Quadrangular</p>
+    <h1>Acampamento de Carnaval</h1>
+    <p id="tema" class="tema" hidden></p>
+    <p class="resumo">Quatro dias com a igreja toda, de 6 a 9 de fevereiro de 2027, na APCE, em Alto Jequitibá.</p>
+    <a class="botao botao-claro" href="#inscricao">Fazer inscrição</a>
+  </div>
+
+  <svg class="barraca" viewBox="0 0 640 640" role="img" aria-label="Barraca vista de cima, com um dia do acampamento em cada lado: sábado 6, domingo 7, segunda 8 e terça 9">
+    <g class="cordas">
+      <path d="M90 90 30 30M550 90l60-60M550 550l60 60M90 550l-60 60"/>
+    </g>
+    <g class="estacas">
+      <circle cx="30" cy="30" r="8"/><circle cx="610" cy="30" r="8"/><circle cx="610" cy="610" r="8"/><circle cx="30" cy="610" r="8"/>
+    </g>
+    <path class="sombra" d="M104 108h464v464H104z"/>
+    <path fill="#C4162F" d="M90 90h460L320 320z"/>
+    <path fill="#F4B81C" d="M550 90v460L320 320z"/>
+    <path fill="#1657A6" d="M550 550H90l230-230z"/>
+    <path fill="#5D2B88" d="M90 550V90l230 230z"/>
+    <path class="costura" d="M90 90l460 460M550 90 90 550"/>
+    <circle cx="320" cy="320" r="13" fill="#fff"/>
+    <g class="dias">
+      <text x="320" y="196" class="num">6</text><text x="320" y="228">sábado</text>
+      <g class="escuro"><text x="478" y="334" class="num">7</text><text x="478" y="366">domingo</text></g>
+      <text x="320" y="494" class="num">8</text><text x="320" y="526">segunda</text>
+      <text x="162" y="334" class="num">9</text><text x="162" y="366">terça</text>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <dl class="dados">
+    <div><dt>Quando</dt><dd>Sábado, 6, a terça, 9 de fevereiro de 2027</dd></div>
+    <div><dt>Onde</dt><dd>APCE, Alto Jequitibá, MG<br><a href="https://www.google.com/maps/search/?api=1&amp;query=APCE+Alto+Jequitib%C3%A1+MG" target="_blank" rel="noopener">Procurar no mapa</a></dd></div>
+    <div><dt>Valor</dt><dd><span data-valor></span> por pessoa, no Pix</dd></div>
+    <div><dt>Quem pode ir</dt><dd>Toda a igreja, de qualquer idade</dd></div>
+  </dl>
+
+  <section id="inscricao" class="inscricao" aria-labelledby="titulo-inscricao">
+    <h2 id="titulo-inscricao">Inscrição</h2>
+    <p class="intro">Você pode inscrever a família inteira de uma vez.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>1. Quem vai</legend>
+        <div id="participantes"></div>
+        <button type="button" class="botao botao-linha" id="adicionar">Adicionar mais uma pessoa</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Contato</legend>
+        <div class="grade">
+          <div class="campo"><label for="contatoNome">Nome de quem está fazendo a inscrição</label>
+            <input id="contatoNome" name="contatoNome" autocomplete="name" maxlength="120" required></div>
+          <div class="campo"><label for="contatoTel">WhatsApp com DDD</label>
+            <input id="contatoTel" name="contatoTel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required data-tel></div>
+          <div class="campo"><label for="emergNome">Contato de emergência fora do acampamento</label>
+            <input id="emergNome" name="emergNome" maxlength="120" required></div>
+          <div class="campo"><label for="emergTel">Telefone de emergência com DDD</label>
+            <input id="emergTel" name="emergTel" type="tel" inputmode="tel" maxlength="20" required data-tel></div>
+        </div>
+        <div id="menores" class="menores" hidden>
+          <p>Há menor de 18 anos na inscrição. Informe o pai, a mãe ou o responsável legal.</p>
+          <div class="grade">
+            <div class="campo"><label for="respNome">Nome do responsável legal</label>
+              <input id="respNome" name="respNome" maxlength="120" required></div>
+            <div class="campo"><label for="respTel">Telefone do responsável com DDD</label>
+              <input id="respTel" name="respTel" type="tel" inputmode="tel" maxlength="20" required data-tel></div>
+          </div>
+          <div class="campo marcar"><input type="checkbox" id="autorizo" name="autorizo" required>
+            <label for="autorizo">Sou o responsável legal, ou tenho a autorização dele, e autorizo a participação dos menores inscritos.</label></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Pagamento</legend>
+        <p class="total"><span id="conta"></span> <strong id="total"></strong></p>
+        <div id="pix" class="pix">
+          <div id="qr" class="qr" role="img" aria-label="QR Code do Pix"></div>
+          <div>
+            <p>Leia o QR Code no aplicativo do banco ou use o Pix copia e cola. O valor já vai preenchido.</p>
+            <p id="recebedor" class="recebedor"></p>
+            <label for="copia">Pix copia e cola</label>
+            <textarea id="copia" rows="3" readonly></textarea>
+            <button type="button" class="botao botao-linha" id="copiar">Copiar código Pix</button>
+          </div>
+        </div>
+        <p id="sem-pix" class="sem-pix" hidden>O QR Code do Pix vai aparecer aqui quando a chave da igreja for cadastrada.</p>
+
+        <div class="campo" id="campo-arquivo"><label for="comprovante">Comprovante do Pix</label>
+          <input id="comprovante" name="comprovante" type="file" accept="image/*,application/pdf" aria-describedby="ajuda-arquivo" required>
+          <p id="ajuda-arquivo" class="ajuda">Foto, captura de tela ou PDF de até 5 MB.</p></div>
+        <div class="campo marcar"><input type="checkbox" id="depois" name="depois">
+          <label for="depois">Vou pagar ou enviar o comprovante depois.</label></div>
+      </fieldset>
+
+      <div class="campo marcar"><input type="checkbox" id="lgpd" name="lgpd" required>
+        <label for="lgpd">Autorizo a igreja a usar estes dados, inclusive os de saúde, somente para organizar o acampamento e cuidar dos participantes.</label></div>
+
+      <div class="mel" aria-hidden="true"><label>Não preencha <input name="site" tabindex="-1" autocomplete="off"></label></div>
+      <p id="erro" class="erro-geral" role="alert"></p>
+      <button class="botao botao-cheio" id="enviar">Enviar inscrição</button>
+    </form>
+
+    <div id="pronto" class="pronto" hidden tabindex="-1">
+      <h3>Inscrição recebida</h3>
+      <p>Seu código é <strong id="codigo"></strong>. Guarde este código para falar com a organização.</p>
+      <p id="proximo"></p>
+      <a id="zap" class="botao botao-cheio" target="_blank" rel="noopener" hidden>Enviar comprovante no WhatsApp</a>
+      <button type="button" class="botao botao-linha" id="nova">Fazer outra inscrição</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Igreja do Evangelho Quadrangular</p>
+  <p id="duvidas" hidden><a target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></p>
+</footer>
+
+<template id="modelo">
+  <div class="pessoa" role="group">
+    <div class="pessoa-topo"><h3></h3><button type="button" class="remover">Remover</button></div>
+    <div class="grade">
+      <div class="campo"><label>Nome completo</label><input data-c="nome" maxlength="120" required></div>
+      <div class="campo"><label>Data de nascimento</label><input data-c="nascimento" type="date" min="1905-01-01" required></div>
+    </div>
+    <div class="campo"><label>Alergia, restrição alimentar ou remédio de uso contínuo (opcional)</label><input data-c="saude" maxlength="400"></div>
+  </div>
+</template>
+
+<script src="config.js"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/pix.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
